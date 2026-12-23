@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New repo setup plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6eced);--mute:light-dark(#545b5f,#9fadaf);--teal:light-dark(#0b5d63,#72c9ce);--band:light-dark(#0b5d63,#0f383c);--rule:light-dark(#dfe4e5,#253331);--codebg:light-dark(#f1f5f5,#132022);--soft:light-dark(#e7f1f1,#14292b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--teal)}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}
+h2{font-size:clamp(24px,3.6vw,32px)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#fff;padding:36px 0 28px}
+header p{max-width:62ch;margin:12px 0 0;color:#e2f0f0}
+header a{color:#fff}
+.bar{height:10px;background:rgba(255,255,255,.22);border-radius:5px;overflow:hidden;margin-top:22px}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px;color:#d6eaea}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:22px}
+.setup label{display:grid;gap:4px;font-size:14px;color:#e2f0f0}
+input,select,textarea,button{font:inherit;font-size:16px}
+.setup input,.setup select{height:44px;border:0;border-radius:6px;padding:0 12px;background:#fff;color:#14161a}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header input:focus-visible,header select:focus-visible{outline-color:#fff}
+.flowband{background:var(--soft);padding:26px 0}
+.flowband h3{margin:0 0 12px;font-size:15px;font-weight:600}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.flow li{background:var(--bg);border-top:4px solid var(--teal);padding:12px;font-size:14px;border-radius:0 0 6px 6px}
+.flow b{display:block;font-size:15px;margin-bottom:2px}
+.stdband{padding:26px 0 8px}
+.stdband h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.std{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 24px;font-size:14px}
+.std li{border-left:3px solid var(--teal);padding:2px 0 2px 12px}
+.std b{display:block;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+@media(max-width:900px){nav{position:static}}
+nav .scroll{display:flex;gap:4px;padding:6px 0}
+nav a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+nav a small{color:var(--mute);margin-left:4px}
+nav a.full small{color:var(--teal);font-weight:600}
+section.phase{padding:40px 0 8px}
+.phead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.phead span{color:var(--mute);font-size:14px}
+.intro{color:var(--mute);max-width:66ch;margin:12px 0 0}
+ol.steps{list-style:none;margin:0;padding:0}
+.step{border-bottom:1px solid var(--rule);padding:18px 0}
+.tick{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px}
+.tick input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--teal);flex:none;cursor:pointer}
+.tick .t{font-weight:600;font-size:17px}
+.done .tick .t{text-decoration:line-through;color:var(--mute)}
+.body{padding-left:34px}
+.why{margin:6px 0 0;max-width:68ch}
+.note{margin:10px 0 0;padding:10px 14px;background:var(--soft);border-radius:6px;font-size:15px;max-width:68ch}
+.code{position:relative;margin-top:12px}
+pre{margin:0;background:var(--codebg);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;padding-right:84px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4}
+.copy{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;font-size:14px}
+.ask{margin-top:8px;min-height:44px;padding:0;background:none;border:0;color:var(--teal);cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.lesson{margin-top:12px;max-width:72ch}
+.lesson table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+.lesson td{border-top:1px solid var(--rule);padding:6px 8px 6px 0;vertical-align:top}
+.lesson td:first-child{font-family:ui-monospace,Menlo,monospace;white-space:nowrap;color:var(--teal);font-weight:600}
+.lesson code,.why code,.note code{font:14px ui-monospace,Menlo,monospace;background:var(--codebg);padding:1px 4px;border-radius:4px}
+.more{margin-top:10px;border:1px solid var(--rule);border-radius:8px;background:var(--soft)}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:15px;color:var(--teal);list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:12px;transition:transform .2s}
+.more[open] summary::before{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.more summary::before{transition:none}}
+.expl{padding:2px 16px 14px;max-width:72ch;font-size:15px}
+.expl p{margin:10px 0 0}.expl ul{margin:10px 0 0;padding-left:20px}.expl li{margin-top:6px}
+.expl code{font:13.5px ui-monospace,Menlo,monospace;background:var(--bg);padding:1px 4px;border-radius:4px}
+.inask{margin-top:10px;padding:14px;background:var(--soft);border-radius:8px}
+.inask[hidden]{display:none}
+.inask textarea{width:100%;min-height:90px;border:1px solid var(--rule);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.inask .ibtn{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--teal);color:var(--bg);font-weight:600;cursor:pointer}
+.inask .ibtn:disabled{opacity:.6;cursor:default}
+.inask .imsg{font-size:14px;color:var(--mute)}
+.inask .off{margin:0;font-size:15px}
+.inask .qa{border:1px solid var(--rule);margin-top:10px}
+#ask{background:var(--band);color:#fff;margin-top:48px;padding:40px 0 56px}
+#ask p{color:#e2f0f0;max-width:64ch}
+#askform{display:none;margin-top:16px}
+#askform.on{display:block}
+#q{width:100%;min-height:110px;border:0;border-radius:6px;padding:12px;background:#fff;color:#14161a;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#fff;color:#0b5d63;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+#askmsg{font-size:14px;color:#e2f0f0}
+.qa{background:var(--bg);color:var(--ink);border-radius:8px;padding:16px;margin-top:14px}
+.qa .qq{font-weight:600;margin:0 0 8px;white-space:pre-wrap}
+.qa .aa{white-space:pre-wrap;margin:0;font-size:15px}
+.qa time{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+#fab{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--teal);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 18px;border-radius:24px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);margin-top:40px}footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>New GitHub repo setup checklist</h1>
+    <p>A Next.js, TypeScript and React project with vanilla CSS, from an empty folder to signed, Verified commits, Conventional Commits, a README worth reading and CI that lints, type-checks, tests and tags releases. Tick each step as you finish it.</p>
+    <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="meta"><span id="ptext">0 of 0 steps done</span><span id="sync">Ticks are saved in this browser.</span></div>
+    <div class="setup">
+      <label>Repo name<input id="repo" autocomplete="off" spellcheck="false" placeholder="my-project"></label>
+      <label>Your name in commits<input id="name" autocomplete="off" placeholder="Your Name"></label>
+      <label>One-line description<input id="desc" autocomplete="off" placeholder="What this project does"></label>
+    </div>
+  </div>
+</header>
+
+<div class="flowband">
+  <div class="wrap">
+    <h3>Where you're headed: how a change reaches a release</h3>
+    <ol class="flow">
+      <li><b>Signed commit</b>On a branch, with a Conventional Commit message</li>
+      <li><b>Pull request</b>CI runs lint, type checks, tests, a build, a secret scan and a title check</li>
+      <li><b>Squash merge</b>One clean, Verified commit lands on main</li>
+      <li><b>Release PR</b>release-please proposes the next version and changelog</li>
+      <li><b>Merge it</b>Tag v0.1.0 and a GitHub release are made for you</li>
+    </ol>
+  </div>
+</div>
+
+<div class="stdband">
+  <div class="wrap">
+    <h3>Standards this plan follows</h3>
+    <ul class="std">
+      <li><b>Commits</b><a href="https://www.conventionalcommits.org">Conventional Commits</a> for the format, <a href="https://cbea.ms/git-commit/">Chris Beams' seven rules</a> for the wording, <a href="https://semver.org">Semantic Versioning</a> for the numbers</li>
+      <li><b>TypeScript</b>Strict mode plus the extra checks from <a href="https://www.totaltypescript.com/tsconfig-cheat-sheet">Matt Pocock's TSConfig cheat sheet</a></li>
+      <li><b>Testing</b>Vitest and React Testing Library, following <a href="https://testing-library.com/docs/guiding-principles">Kent C. Dodds' guiding principles</a>: test what the user sees</li>
+      <li><b>CSS</b><a href="https://www.joshwcomeau.com/css/custom-css-reset/">Josh Comeau's CSS reset</a>, custom properties for tokens and CSS Modules per component, checked by Stylelint's standard config</li>
+      <li><b>README</b><a href="https://tom.preston-werner.com/2010/08/23/readme-driven-development.html">Readme Driven Development</a> (Tom Preston-Werner) and <a href="https://www.makeareadme.com">Make a README</a></li>
+      <li><b>CI security</b>Least-privilege tokens and SHA-pinned actions, the practices <a href="https://scorecard.dev">OpenSSF Scorecard</a> checks for</li>
+    </ul>
+  </div>
+</div>
+
+<nav><div class="wrap scroll" id="nav"></div></nav>
+
+<main class="wrap" id="plan"></main>
+
+<footer><div class="wrap">
+  <p>Your ticks and the boxes at the top are saved in this browser only, so they won't follow you to another device or browser.</p>
+  <p>Written and built by <a href="https://claude.ai">Claude</a>, Anthropic's AI. Found a mistake? <a href="https://github.com/calebkrauter/repo-setup-checklist/issues">Open an issue</a>.</p>
+</div></footer>
+
+<script>
+{
+const R = String.raw;
+const C0 = {rtype:"node",eco:"npm"};
+
+const EXPL = {
+brew:`<p>Homebrew is a package manager for macOS: it downloads, installs and updates command-line tools for you, so you never drag things into folders or hunt for installers. <code>brew --version</code> prints its version if it's installed, which is all this step checks.</p>
+<p>If you install Homebrew fresh, read the last lines the installer prints. On Apple Silicon Macs it lives in <code>/opt/homebrew</code>, and the installer asks you to add a line like <code>eval "$(/opt/homebrew/bin/brew shellenv)"</code> to <code>~/.zprofile</code>. Run those lines, or new Terminal windows won't find <code>brew</code> or anything it installs.</p>
+<p>Two commands worth knowing: <code>brew update</code> refreshes the list of available versions, and <code>brew doctor</code> tells you if anything in your setup looks wrong.</p>`,
+
+install:`<p>This installs everything the rest of the plan uses, in one go.</p>
+<ul>
+<li><b>git</b>: macOS includes Apple's git, but it lags behind. Homebrew's is current, and SSH commit signing needs at least version 2.34.</li>
+<li><b>gh</b>: GitHub's official CLI. It signs you in, creates repos, opens pull requests and calls the GitHub API, so you rarely need the website.</li>
+<li><b>gitleaks</b>: scans files and commits for things that look like passwords, API keys and tokens.</li>
+<li><b>pinact</b>: rewrites GitHub Actions references to exact commit IDs (phase 9).</li>
+<li><b>fnm</b>: Fast Node Manager. It installs Node.js and switches to the version a project asks for in its <code>.nvmrc</code> file, automatically as you <code>cd</code> into the folder.</li>
+</ul>
+<p><code>hash -r</code> clears your shell's memory of where commands live, so it finds the new git straight away. If <code>which git</code> still says <code>/usr/bin/git</code>, Homebrew isn't first on your PATH: check the <code>brew shellenv</code> line from the previous step.</p>
+<p>The <code>fnm env</code> line goes in <code>~/.zshrc</code> so every new Terminal window can use fnm. <code>fnm install 24</code> downloads Node 24 and <code>fnm default 24</code> makes it the version you get outside any project.</p>`,
+
+key:`<p>An SSH key is a pair of files. The private one (<code>id_ed25519_github</code>) stays on your Mac and is never shared. The public one (<code>.pub</code>) is safe to give out; GitHub uses it to check that a request really came from the holder of the private key.</p>
+<ul>
+<li><code>chmod 700 ~/.ssh</code> makes the folder readable by you alone. SSH refuses to use keys kept somewhere others could read.</li>
+<li><code>-t ed25519</code> picks the key type: small, fast and as strong as a large RSA key. It's what GitHub recommends.</li>
+<li><code>-C "github-..."</code> is a label so you can tell keys apart. Using your Mac's name (from <code>scutil --get LocalHostName</code>) rather than your email keeps personal details out of it.</li>
+<li><code>-f</code> names the file, so this key doesn't overwrite any older default key. If ssh-keygen asks to overwrite something, answer no.</li>
+</ul>
+<p>The passphrase encrypts the private key on disk, so a stolen laptop or a leaked backup doesn't hand someone your GitHub access. <code>ssh-add --apple-use-keychain</code> loads the key and saves the passphrase in macOS Keychain, which unlocks with your login, so you type it once.</p>`,
+
+sshcfg:`<p><code>~/.ssh/config</code> tells SSH how to behave for each server. <code>cat &gt;&gt; ... &lt;&lt;'EOF'</code> appends the lines between the two <code>EOF</code> markers to the file. The quotes around the first <code>'EOF'</code> stop the shell from changing anything inside.</p>
+<ul>
+<li><code>Host github.com</code>: the settings below only apply when connecting to GitHub.</li>
+<li><code>AddKeysToAgent yes</code>: loads the key into the SSH agent the first time it's used.</li>
+<li><code>UseKeychain yes</code>: reads the passphrase from Keychain instead of asking. This option only exists on macOS; if you ever share this file with Linux, add <code>IgnoreUnknown UseKeychain</code> at the top.</li>
+<li><code>IdentityFile</code>: which key to use.</li>
+<li><code>IdentitiesOnly yes</code>: offer only that key. Without it SSH tries every key it can find, which leaks which keys you have and can trip GitHub's "too many authentication failures" limit.</li>
+</ul>
+<p><code>chmod 600</code> makes the file private to you, as SSH expects.</p>`,
+
+login:`<p><code>gh auth login</code> connects the GitHub CLI to your account.</p>
+<ul>
+<li><code>--git-protocol ssh</code>: gh tells git to use SSH addresses like <code>git@github.com:you/repo.git</code>, which use the key you just made.</li>
+<li><code>--web</code>: gh shows a one-time code and opens your browser. You approve it there, already signed in, so your password and 2FA code never pass through Terminal.</li>
+<li><code>--scopes admin:ssh_signing_key</code>: adds permission to upload signing keys on top of gh's normal permissions.</li>
+</ul>
+<p>gh keeps its own token in macOS Keychain, not in a plain-text file.</p>
+<p><code>ssh -T git@github.com</code> tests the key. The first time, SSH asks whether to trust GitHub's server and shows a fingerprint. For the ED25519 key it should be <code>SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU</code>, which GitHub publishes in its docs. Type yes only if it matches; SSH then remembers it in <code>~/.ssh/known_hosts</code>. The reply ends with "GitHub does not provide shell access", which is normal.</p>`,
+
+emailpriv:`<p>Git writes an email address into every commit, and anyone who can see the repo can read it, even years later and even after you delete your account. Spammers scrape public commits for addresses.</p>
+<p><b>Keep my email addresses private</b> gives you an address like <code>12345678+you@users.noreply.github.com</code>. Commits made with it still count as yours and still show your avatar, but they reveal nothing.</p>
+<p><b>Block command line pushes that expose my email</b> is the safety net: if a commit ever carries your real email (a new computer, a misconfigured tool), GitHub rejects the push and tells you why, before anything is public.</p>
+<p>Older commits in other repos keep whatever email they had. This protects everything from now on.</p>`,
+
+ident:`<p>These two settings are what git stamps on every commit as the author.</p>
+<ul>
+<li><code>user.name</code>: shown next to each commit. It's public, so a handle is fine if you'd rather not use your full name.</li>
+<li><code>user.email</code>: <code>gh api user</code> fetches your account details as JSON, and <code>--jq</code> builds the noreply address from your numeric ID and username. Typing it by hand risks a typo that would make commits show as someone else's, or as nobody's.</li>
+</ul>
+<p>The ID in the address never changes, so your commits stay linked to you even if you rename your account. <code>--global</code> saves the settings in <code>~/.gitconfig</code> for every repo on your Mac. A work repo can override them by running the same command inside it without <code>--global</code>.</p>`,
+
+defaults:`<ul>
+<li><code>init.defaultBranch main</code>: new repos start on <code>main</code>, which matches GitHub's default.</li>
+<li><code>push.autoSetupRemote true</code>: the first <code>git push</code> on a new branch creates it on GitHub and links the two, so you never type <code>--set-upstream</code>.</li>
+<li><code>pull.rebase true</code>: when you pull and both your Mac and GitHub have new commits, git puts yours on top of theirs instead of adding a "merge" commit. History stays a straight line.</li>
+<li><code>fetch.prune true</code>: when a branch is deleted on GitHub (for example after a PR merges), git forgets it locally too, so <code>git branch -a</code> doesn't fill with stale names.</li>
+<li><code>core.excludesFile</code>: a personal ignore list for every repo. macOS clutter like <code>.DS_Store</code> belongs here, so each project's <code>.gitignore</code> only lists things about that project.</li>
+</ul>
+<p>Check everything you've set with <code>git config --global --list</code>.</p>`,
+
+sign:`<p>A signed commit carries a cryptographic signature made with your private key. GitHub checks it against the signing keys on your account and, if it matches and the commit's email belongs to you, shows <b>Verified</b>. Without signing, anyone can make a commit that claims to be from you: the name and email are just text.</p>
+<ul>
+<li><code>gpg.format ssh</code>: sign with SSH instead of GPG. The setting names say "gpg" only for historical reasons. SSH signing avoids installing and managing GPG, which is the most common place this setup goes wrong on a Mac.</li>
+<li><code>user.signingkey</code>: points at your public key. Git asks the SSH agent to sign with the matching private key, so the passphrase in Keychain is used.</li>
+<li><code>commit.gpgsign</code> and <code>tag.gpgsign</code>: sign every commit and tag automatically, so you can't forget.</li>
+</ul>`,
+
+allowed:`<p>Git can check signatures on your Mac, but it needs to know which keys to trust and for whom. <code>~/.ssh/allowed_signers</code> is that list: one line per key, with the email it belongs to, the word <code>namespaces="git"</code> (this key may sign git objects), and the public key itself.</p>
+<p>The <code>echo</code> line builds that entry from your configured email and public key and appends it to the file. The second line tells git where the file is.</p>
+<p>Without it, <code>git log --show-signature</code> complains that <code>gpg.ssh.allowedSignersFile</code> isn't configured, even though the signature itself is fine. This file only affects checks on your Mac; GitHub uses the keys on your account.</p>`,
+
+sigkey:`<p>GitHub keeps two separate lists of SSH keys: authentication keys (allowed to push and pull) and signing keys (trusted to sign commits). gh uploaded your key as an authentication key when you signed in. This adds the same key to the signing list.</p>
+<p>Using one key for both is common and fine for a personal setup. Some people keep separate keys so they can revoke one role without the other.</p>
+<p><code>gh ssh-key list</code> should now show the key twice, once of each type. If gh says it lacks permission, run <code>gh auth refresh -h github.com -s admin:ssh_signing_key</code> and try again.</p>`,
+
+vigilant:`<p>Normally GitHub shows nothing on unsigned commits. That means a forged commit with your name and email looks just like a real one you forgot to sign.</p>
+<p>Vigilant mode changes the rule: any commit attributed to you that isn't signed by one of your keys gets an <b>Unverified</b> badge. Combined with signing everything, a Verified badge becomes the normal sight and Unverified becomes a warning sign worth looking into.</p>
+<p>Commits you made before you set up signing will now show Unverified. That's expected and harmless.</p>`,
+
+setup:`<p>The boxes at the top fill in every command on this page, so what you copy is ready to run.</p>
+<ul>
+<li><b>Repo name</b>: used for the folder, the GitHub repo and the npm package name. Use lowercase letters, numbers and hyphens (like <code>my-project</code>); npm and create-next-app reject capitals and spaces.</li>
+<li><b>Your name</b>: goes into commits and the LICENSE.</li>
+<li><b>Description</b>: shown on the repo's GitHub page and at the top of the README. One plain sentence about what it does works best.</li>
+</ul>`,
+
+scaffold:`<p><code>npx</code> runs a tool from npm without installing it permanently, and <code>@latest</code> makes sure you get the current version of the Next.js starter.</p>
+<ul>
+<li><code>--typescript</code>, <code>--eslint</code>, <code>--app</code>: TypeScript, ESLint for catching mistakes, and the App Router, which is the current way to build Next.js apps.</li>
+<li><code>--src-dir</code>: puts your code in <code>src/</code>, so config files at the top level don't mix with app code.</li>
+<li><code>--import-alias "@/*"</code>: lets you write <code>import { Greeting } from "@/components/Greeting"</code> instead of chains of <code>../../</code>.</li>
+<li><code>--use-npm</code>: npm ships with Node and is what CI uses with <code>npm ci</code>.</li>
+<li><code>--no-tailwind</code>: skips Tailwind so you write plain CSS.</li>
+<li><code>--disable-git</code>: create-next-app would otherwise run <code>git init</code> and make a commit called "Initial commit from Create Next App". That message doesn't follow Conventional Commits, so you make the first commit yourself.</li>
+</ul>
+<p>Newer versions may ask a question these flags don't cover, such as whether to use the React Compiler. The default answer is fine. Version 16 also adds an <code>AGENTS.md</code> file, which tells AI coding tools how to write current Next.js code; keep it. <code>git status</code> at the end should show untracked files and "No commits yet".</p>`,
+
+telemetry:`<p>Next.js collects anonymous usage data by default: which version you run, which commands, which features. It doesn't collect your code or personal details, but you didn't choose to share it, so this turns it off.</p>
+<p>The setting is saved on your Mac for every Next.js project. <code>npx next telemetry status</code> shows whether it's on. CI machines are fresh each run, so the workflow sets <code>NEXT_TELEMETRY_DISABLED=1</code> instead.</p>`,
+
+node:`<p><code>.nvmrc</code> is a one-line file holding a Node version. fnm reads it when you <code>cd</code> into the folder and switches to that version, and the CI workflow reads it too, so your Mac and GitHub's machines always run the same Node.</p>
+<p>Node's even-numbered releases become LTS (long-term support): they get security fixes for about three years, which is what you want for a project. Odd-numbered releases are short-lived previews. Node 24 is the current LTS line.</p>
+<p><code>node --version</code> should print something starting with <code>v24</code>. If it shows an older version, run <code>fnm use</code> in the folder; if fnm isn't installed, go back to step 2.</p>
+<p>create-next-app installs type definitions for Node 20. Swapping them for <code>@types/node@24</code> makes TypeScript describe the Node you actually run. It also matters in practice: the current Vitest refuses to install next to the Node 20 types.</p>`,
+
+ignore:`<p><code>.gitignore</code> lists files git should never track. The one create-next-app wrote already covers the important things:</p>
+<ul>
+<li><code>node_modules</code>: installed packages, which can be rebuilt from <code>package-lock.json</code>.</li>
+<li><code>.next</code> and <code>out</code>: build output.</li>
+<li><code>.env*</code>: environment files, where secrets like API keys live.</li>
+<li><code>*.pem</code>, logs and <code>*.tsbuildinfo</code>: certificates and generated files.</li>
+</ul>
+<p>The line you add starts with <code>!</code>, which means "except this". It lets you commit a <code>.env.example</code> that lists which variables the app needs, with blank or fake values, so the next person knows what to set.</p>
+<p>If a real secret is ever committed, treat it as leaked: revoke it and make a new one. Deleting the file later doesn't remove it from history.</p>`,
+
+tsstrict:`<p><code>node -e '...'</code> runs a few lines of JavaScript right in the terminal. They read <code>tsconfig.json</code>, set three compiler options and write the file back, which is safer than editing JSON by hand.</p>
+<ul>
+<li><code>strict</code>: already on from create-next-app. It bundles several checks, most importantly that values which might be <code>null</code> or <code>undefined</code> must be checked before use.</li>
+<li><code>noUncheckedIndexedAccess</code>: <code>items[0]</code> has type <code>Item | undefined</code>, because the array might be empty. TypeScript makes you handle that case, which catches a whole class of runtime crashes.</li>
+<li><code>noImplicitOverride</code>: a class method that replaces a parent's method must say <code>override</code>, so renaming the parent method can't silently break the child.</li>
+</ul>
+<p>Matt Pocock's cheat sheet recommends both extra options for app code.</p>
+<p>Next.js 16 generates types for your routes, such as the <code>LayoutProps</code> used in <code>layout.tsx</code>. They only exist after <code>next dev</code>, <code>next build</code> or <code>next typegen</code> has run, so <code>npx next typegen</code> creates them first. Then <code>npx tsc --noEmit</code> type-checks the project without writing any output; silence means no errors.</p>`,
+
+prettier:`<p>Prettier rewrites code into one consistent format, so you never spend time or review comments on spacing, quotes or line breaks. ESLint is then left to catch real problems. Next.js's ESLint setup focuses on bugs and React rules rather than formatting, so the two don't fight.</p>
+<ul>
+<li><code>--save-exact</code>: records the exact version. Prettier's own docs recommend this, because a newer version can format slightly differently and you don't want a dependency update to reformat every file.</li>
+<li><code>.prettierrc.json</code>: <code>"semi": false</code> drops semicolons and <code>"singleQuote": true</code> uses single quotes. This is the same style as StandardJS, which many well-known JavaScript projects use. Leaving out semicolons is safe because JavaScript inserts them automatically; in the rare line that starts with <code>(</code> or <code>[</code>, Prettier adds a leading semicolon so the code still means what you wrote. JSX attributes keep double quotes, like HTML, which is Prettier's default and what most React code does.</li>
+<li><code>.prettierignore</code>: files Prettier shouldn't touch. Generated files and the changelog are written by tools.</li>
+</ul>
+<p>In VS Code, install the Prettier extension and turn on "Format on Save", and you'll rarely run it by hand.</p>`,
+
+css:`<p>Next.js handles plain CSS with no extra tools. This sets up three layers:</p>
+<ul>
+<li><b>reset.css</b> smooths over browser differences. <code>box-sizing: border-box</code> makes widths include padding and borders, so sizes mean what you expect. Removing default margins gives you a clean start. <code>line-height: 1.5</code> is easier to read. Images become block elements that never overflow their container. <code>font: inherit</code> makes buttons and inputs use your font instead of the browser's. The text-wrap rules give nicer line breaks in headings and paragraphs.</li>
+<li><b>tokens.css</b> holds your design decisions as custom properties like <code>--color-accent</code>. Every component uses the variable, so changing a color is a one-line edit, and the <code>prefers-color-scheme</code> block gives you dark mode by swapping the values.</li>
+<li><b>CSS Modules</b> (files ending <code>.module.css</code>) for each component. Next.js renames their classes behind the scenes, so <code>.title</code> in one component can never clash with <code>.title</code> in another.</li>
+</ul>
+<p>Import <code>reset.css</code> and <code>tokens.css</code> at the top of <code>src/app/layout.tsx</code>, before <code>globals.css</code>, because order decides which rule wins.</p>
+<p>Stylelint is ESLint for CSS: it catches typos, invalid values and outdated syntax. <code>stylelint-config-standard</code> is the widely used rule set. The class-name rule is off because it expects kebab-case and CSS Modules use camelCase. <code>.stylelintignore</code> keeps it out of build output, and the glob is quoted so Stylelint expands it, not your shell.</p>`,
+
+vitest:`<p>This is the unit-test setup the Next.js docs describe.</p>
+<ul>
+<li><b>vitest</b>: the test runner. It's fast, understands TypeScript directly and uses the same <code>expect</code> style as Jest.</li>
+<li><b>@vitejs/plugin-react</b>: lets tests use JSX.</li>
+<li><b>jsdom</b>: a simulated browser inside Node, so components can render without opening a real browser.</li>
+<li><b>@testing-library/react</b> and <b>@testing-library/dom</b>: render components and find things on screen.</li>
+<li><b>vite-tsconfig-paths</b>: makes the <code>@/</code> import alias work in tests.</li>
+</ul>
+<p>The sample test renders <code>Greeting</code> and looks for a level-1 heading named "Hello, Ada". <code>getByRole</code> searches the way a screen reader would, by role and accessible name. That's Kent C. Dodds' principle: the more your tests resemble how people use the software, the more confidence they give. <code>getByRole</code> throws if nothing matches, so the test fails when the heading is missing.</p>
+<p>Vitest can't render async Server Components yet. The Next.js docs suggest testing those with end-to-end tools like Playwright, which you can add later.</p>`,
+
+scripts:`<p><code>npm pkg set</code> edits <code>package.json</code> safely from the command line. Each script becomes something you run with <code>npm run name</code>, and CI calls the same names, so there's one definition of every check.</p>
+<ul>
+<li><code>lint</code> and <code>lint:css</code>: ESLint for TypeScript and React, Stylelint for CSS.</li>
+<li><code>format</code> and <code>format:check</code>: fix formatting, or only report it, which is what CI does.</li>
+<li><code>typecheck</code>: generates Next's route types, then runs TypeScript's checks without building. CI starts from a clean copy with no generated types, so both parts are needed.</li>
+<li><code>test</code> runs once and exits, for CI. <code>test:watch</code> reruns as you save, for working.</li>
+</ul>
+<p>The long last line runs everything in order. <code>&&</code> stops at the first failure, so the last thing printed is the problem. <code>npm run build</code> compiles the production app, which catches errors only a real build shows. Get everything passing here before the first commit, so CI starts green.</p>`,
+
+editorconfig:`<p>EditorConfig is a tiny file that most editors read to set basic text rules for the project, whatever your personal settings are.</p>
+<ul>
+<li><code>root = true</code>: stop looking in parent folders for more settings.</li>
+<li><code>utf-8</code> and <code>lf</code>: one character encoding and Unix line endings everywhere. Mixed line endings make every line look changed in a diff.</li>
+<li><code>insert_final_newline</code> and <code>trim_trailing_whitespace</code>: removes invisible changes that clutter reviews.</li>
+<li>Markdown keeps trailing spaces, because two spaces at the end of a line mean a line break there.</li>
+</ul>
+<p>VS Code needs the EditorConfig extension to read it. Prettier reads it too, for indentation.</p>`,
+
+license:`<p>Code with no license is "all rights reserved" by default: people can read it, but nobody may legally copy, change or reuse it. That's fine for a private project, and you can skip this step.</p>
+<p>If you'll open-source it, choose now, because changing a license after others have contributed is much harder.</p>
+<ul>
+<li><b>MIT</b>: short and permissive. Anyone can use the code for anything, as long as they keep your copyright notice.</li>
+<li><b>Apache-2.0</b>: also permissive, and adds an explicit patent grant, which larger companies like.</li>
+</ul>
+<p>The command fetches GitHub's copy of the MIT text, and <code>sed</code> fills in the year and your name where the template says <code>[year]</code> and <code>[fullname]</code>. GitHub detects the file and shows the license on the repo page.</p>`,
+
+security:`<p>If someone finds a security hole in your project, you want them to tell you privately, not in a public issue that hands the details to attackers before there's a fix.</p>
+<p>SECURITY.md says how. GitHub links it from the Security tab and shows it when someone tries to report a problem. Once the repo is public and private vulnerability reporting is on (phase 9), reporters get a private form, and you can discuss and fix the issue in a private draft advisory.</p>
+<p>The reply time is a promise to reporters. Change "7 days" to whatever you can actually keep.</p>`,
+
+readme:`<p>The README is the front page of the repo and usually the only thing people read. Tom Preston-Werner, a GitHub co-founder, argued for writing it first: if you can't explain the project clearly, you don't understand it well enough to build it.</p>
+<p>The sections answer what a visitor wonders, in order:</p>
+<ul>
+<li><b>Title and one line</b>: what it is.</li>
+<li><b>Badges</b>: whether CI is passing and the latest version, at a glance. They're images that GitHub and shields.io update.</li>
+<li><b>Why this exists</b>: the problem and who it's for. This is the part only you can write, and the part people remember.</li>
+<li><b>Quick start</b>: the fewest commands to see it running.</li>
+<li><b>Tech stack and Development</b>: what a contributor (or you in six months) needs.</li>
+<li><b>Commits, Releases, Security, License</b>: how the project runs, and where to find the rules.</li>
+</ul>
+<p>The <code>&lt;!-- --&gt;</code> comments don't show on GitHub. The <code>sed</code> line swaps <code>OWNER</code> for your username; <code>-i ''</code> is the macOS form of "edit in place". Code blocks use <code>~~~</code> fences, which Markdown treats the same as backticks.</p>`,
+
+cclearn:`<p>Conventional Commits started in the Angular project and became a shared spec. The payoff is that your history becomes data: tools can read it.</p>
+<ul>
+<li>release-please decides the next version: any <code>feat</code> bumps the minor number, any <code>fix</code> bumps the patch, a <code>!</code> or <code>BREAKING CHANGE</code> bumps the major.</li>
+<li>The changelog writes itself, grouped into Features and Bug Fixes.</li>
+<li><code>git log --oneline</code> becomes readable at a glance.</li>
+</ul>
+<p>Scopes are optional. Use short nouns for parts of the app (<code>ui</code>, <code>api</code>, <code>auth</code>, <code>deps</code>), and stay consistent.</p>
+<p>Because you'll squash-merge pull requests, the commit that lands on main uses the PR's title. That title is what matters most; commits on your branch can be rougher, though the hook still keeps them tidy.</p>`,
+
+template:`<p>A commit template is text git puts in your editor whenever you run <code>git commit</code> without <code>-m</code>. Lines starting with <code>#</code> are guidance and get removed, and the blank first line is where you type the subject.</p>
+<p>This is set without <code>--global</code>, so it applies to this repo, and the file is committed so it travels with the project.</p>
+<p>To use VS Code as git's editor, run <code>git config --global core.editor "code --wait"</code>. <code>--wait</code> makes git wait until you close the tab. Save and close to finish the commit; close with an empty message to cancel it.</p>`,
+
+hooks:`<p>Git hooks are scripts git runs at certain moments. Git looks for them in <code>.git/hooks</code>, which isn't part of the repo, so they'd be lost on every new clone. <code>core.hooksPath .githooks</code> points git at a folder you commit instead.</p>
+<p><b>commit-msg</b> runs after you write a message, and gets the message file's path as <code>$1</code>:</p>
+<ul>
+<li><code>grep -v '^#'</code> drops comment lines, and <code>head -n 1</code> takes the subject line.</li>
+<li>The <code>case</code> lets through messages git writes itself, like "Merge ..." and "fixup! ...".</li>
+<li>The pattern requires a known type, an optional <code>(scope)</code>, an optional <code>!</code>, then a colon, a space and a description.</li>
+<li><code>exit 1</code> cancels the commit and keeps your files exactly as they were.</li>
+</ul>
+<p><b>pre-commit</b> runs before the commit is made. <code>gitleaks git --pre-commit --staged</code> scans only what you're about to commit, and <code>--redact</code> hides any secret it finds in its own output.</p>
+<p><code>chmod +x</code> makes both scripts runnable. The last command should be rejected; that's the test. <code>git commit --no-verify</code> skips hooks, which is why CI checks the same things.</p>`,
+
+commit1:`<p><code>git add -A</code> stages every new, changed and deleted file. <code>git status</code> then lists them. Read that list every time: it's your last chance to spot a <code>.env</code> file, a huge download or something you didn't mean to include.</p>
+<p>The commit is signed automatically. macOS may ask for your key passphrase once; after that Keychain handles it.</p>
+<p><code>git log --show-signature -1</code> shows the last commit with its signature check. You want <code>Good "git" signature for</code> and your noreply email. If you see something else:</p>
+<ul>
+<li><b>The commit was rejected</b>: read the hook's message, fix the commit message or remove the flagged secret.</li>
+<li><b>"No principal matched"</b>: the email in <code>allowed_signers</code> doesn't match <code>user.email</code>.</li>
+<li><b>An error loading the key</b>: check <code>git config --global user.signingkey</code> points at the <code>.pub</code> file.</li>
+</ul>`,
+
+create:`<p>One command creates the GitHub repo and connects your folder to it.</p>
+<ul>
+<li><code>--private</code>: only you can see it. You can switch later with <code>gh repo edit --visibility public</code>.</li>
+<li><code>--source=.</code>: use the current folder.</li>
+<li><code>--remote=origin</code>: save GitHub's address under the name <code>origin</code>, the usual name for "the main copy elsewhere".</li>
+<li><code>--description</code>: the line shown under the repo name.</li>
+<li><code>--push</code>: upload your commits now.</li>
+</ul>
+<p>Private versus public: public repos get branch rulesets and secret scanning free, and others can learn from your code. Before going public, scan the whole history once with <code>gitleaks git --redact</code>, because everything ever committed becomes visible.</p>`,
+
+verified:`<p>This asks GitHub's API what it thinks of the latest commit on main. gh fills in <code>{owner}</code> and <code>{repo}</code> from the folder you're in.</p>
+<p><code>"verified": true</code> with <code>"reason": "valid"</code> means it's the green Verified badge. Other reasons tell you what to fix:</p>
+<ul>
+<li><code>unsigned</code>: signing isn't on. Check <code>commit.gpgsign</code>.</li>
+<li><code>unknown_key</code>: GitHub doesn't have the key as a signing key. Redo the signing-key upload.</li>
+<li><code>bad_email</code> or <code>unverified_email</code>: the commit's email isn't a verified email on your account. Check <code>user.email</code> is the noreply address.</li>
+</ul>
+<p>You can also see the badge on the repo's commits page.</p>`,
+
+ciyml:`<p>A GitHub Actions workflow is a YAML file in <code>.github/workflows</code>. GitHub runs it on fresh virtual machines when the events under <code>on:</code> happen: here, every pull request and every push to main.</p>
+<ul>
+<li><code>permissions: contents: read</code>: the token the workflow gets can read the code and nothing else. If an action were ever compromised, it couldn't push code or change settings.</li>
+<li><code>concurrency</code>: if you push again while checks are running, the older run is cancelled.</li>
+<li><code>env: NEXT_TELEMETRY_DISABLED</code>: no usage data from CI.</li>
+<li><b>Five jobs</b> run side by side. Separate jobs show exactly which check failed, and each becomes its own required check later.</li>
+<li><code>persist-credentials: false</code>: checkout normally leaves a token in <code>.git/config</code> for later steps. Nothing here needs it, so it's removed.</li>
+<li><code>cache: npm</code>: reuses downloaded packages between runs, so installing four times stays fast.</li>
+<li><code>npm ci</code>: installs exactly what <code>package-lock.json</code> lists, and fails if it doesn't match <code>package.json</code>.</li>
+<li><code>timeout-minutes</code>: the default is six hours, so a stuck job could burn your free minutes.</li>
+</ul>
+<p>The <b>secrets</b> job checks out the full history (<code>fetch-depth: 0</code>) and runs gitleaks across it. It's free for personal accounts; organizations need a free license key. PR comments are off because they'd need write permission.</p>`,
+
+prtitle:`<p>When you squash-merge, GitHub turns the whole PR into one commit on main, titled with the PR title (phase 9 sets this). release-please reads that commit, so the PR title has to follow Conventional Commits. This job checks it.</p>
+<ul>
+<li><code>types: [opened, edited, ...]</code>: it reruns when you edit the title, so fixing a bad title turns the check green without a new push.</li>
+<li><code>permissions: pull-requests: read</code>: just enough to read the title.</li>
+</ul>
+<p>The action's own docs mention <code>pull_request_target</code>, which runs with more access so it works on PRs from forks. Plain <code>pull_request</code> is the safer choice when the PRs come from you, so this uses that.</p>`,
+
+cipush:`<p>This commits the two workflow files and pushes. Because <code>push.autoSetupRemote</code> is on, a plain <code>git push</code> works.</p>
+<p><code>gh run watch</code> lets you pick the running workflow and shows each job live. You should see lint, typecheck, test, build and secrets pass. The PR title check doesn't run here, because it only runs on pull requests.</p>
+<p>If a job fails, <code>gh run view --log-failed</code> prints just the failing step's output. Fix it, commit with a <code>fix:</code> or <code>ci:</code> message and push again.</p>`,
+
+rpwhy:`<p>release-please is maintained by Google and used across many of their open-source projects. After every push to main, it reads the new commits since the last release and keeps one pull request up to date, titled something like <code>chore(main): release 0.2.0</code>. That PR holds the version bump in <code>package.json</code> and the new <code>CHANGELOG.md</code> section.</p>
+<p>Nothing is released until you merge that PR. When you do, release-please creates the tag (<code>v0.2.0</code>) and a GitHub release with the notes. Until then, more merges simply update the Release PR.</p>
+<p>semantic-release, the main alternative, releases immediately on every qualifying merge and pushes the version commit straight to main. That needs a way around branch protection and gives you no chance to review a release. For a project you're learning on, release-please's review step is the better fit.</p>`,
+
+rpcfg:`<p><code>release-please-config.json</code> says how to release:</p>
+<ul>
+<li><code>"$schema"</code>: gives your editor autocomplete and error checking for the file.</li>
+<li><code>"release-type": "node"</code>: update the version in <code>package.json</code> and <code>package-lock.json</code>.</li>
+<li><code>"bump-minor-pre-major": true</code>: before 1.0.0, breaking changes bump 0.1 to 0.2 instead of jumping to 1.0. Under Semantic Versioning, 0.x means "still settling".</li>
+<li><code>"include-component-in-tag": false</code>: tags look like <code>v0.1.0</code> rather than <code>name-v0.1.0</code>, which only matters for repos with several packages.</li>
+</ul>
+<p><code>.release-please-manifest.json</code> records the current version, and release-please updates it on each release. create-next-app set <code>package.json</code> to 0.1.0, so the last line resets it to 0.0.0 to match. Your first <code>feat</code> then releases 0.1.0.</p>`,
+
+rpyml:`<p>This workflow runs release-please after each push to main.</p>
+<ul>
+<li><code>permissions: {}</code> at the top: no permissions by default. The job then asks only for what it needs: <code>contents: write</code> to create tags and releases, <code>pull-requests: write</code> to open the Release PR, and <code>issues: write</code> to manage its labels, which GitHub handles through the issues API.</li>
+<li><code>token</code>: use the <code>RELEASE_PLEASE_TOKEN</code> secret if you've created it (optional step below), otherwise the built-in token.</li>
+<li><code>config-file</code> and <code>manifest-file</code>: point at the files from the previous step.</li>
+</ul>
+<p>Giving write access to one small, dedicated job, rather than the whole workflow, is the least-privilege practice that GitHub's security guidance and OpenSSF Scorecard look for.</p>`,
+
+rpperm:`<p>Two repo-wide Actions settings, set through the API.</p>
+<ul>
+<li><code>default_workflow_permissions=read</code>: any workflow that doesn't say what it needs gets read-only access. Older repos default to read-write, which is risky.</li>
+<li><code>can_approve_pull_request_reviews=true</code>: the API name for "Allow GitHub Actions to create and approve pull requests". release-please needs it to open the Release PR. Without it, the run fails with "GitHub Actions is not permitted to create or approve pull requests".</li>
+</ul>
+<p>Despite the name, this doesn't let workflows get around your rules: merging still requires every check to pass.</p>`,
+
+rppush:`<p>This commits the release setup and pushes. The release-please workflow runs, finds nothing to release and stops quietly.</p>
+<p>That's expected. <code>ci</code>, <code>chore</code>, <code>docs</code>, <code>test</code> and similar commits don't trigger a release, because they don't change what users get. The first <code>feat:</code> or <code>fix:</code> that lands on main opens the first Release PR.</p>
+<p>To see the run, use <code>gh run list --workflow release-please.yml</code>.</p>`,
+
+rptoken:`<p>GitHub has a rule to stop workflows triggering each other in loops: anything done with the built-in token doesn't start other workflows. So when release-please opens its PR with that token, CI never runs on it, and your required checks wait forever.</p>
+<p>A fine-grained personal access token avoids this, because GitHub treats it as you. Keep it as small as possible:</p>
+<ul>
+<li>Access to this one repository only.</li>
+<li>Contents, Pull requests and Issues set to read and write. Nothing else.</li>
+<li>An expiry date. When it expires, Release PR checks stop running again, which is your reminder to make a new one.</li>
+</ul>
+<p><code>gh secret set</code> asks for the value without showing it. gh encrypts it on your Mac with your repo's public key before uploading, and GitHub hides it in logs.</p>
+<p>A GitHub App token never expires and is what larger teams use, but it takes more setup. For a solo repo the token is the simpler choice.</p>`,
+
+pin:`<p>When a workflow says <code>uses: actions/checkout@v4</code>, <code>v4</code> is a tag, and whoever controls that action can move a tag to different code at any time. In March 2025 that happened to the popular <code>tj-actions/changed-files</code> action: an attacker moved its tags to code that leaked secrets from thousands of repos' CI logs.</p>
+<p>A commit SHA (a 40-character ID) always points at exactly the same code. <code>pinact run</code> looks up the SHA for each tag and rewrites the line as <code>uses: actions/checkout@&lt;sha&gt; # v4.x.x</code>, keeping the version as a comment so it stays readable.</p>
+<p><code>git diff .github</code> shows the changes before you commit. Dependabot (next step) understands this format and updates the SHA and the comment together when new versions come out.</p>`,
+
+dependabot:`<p>Dependabot is GitHub's built-in bot for updates. This file asks it to check weekly in two places:</p>
+<ul>
+<li><b>github-actions</b>: newer versions of the actions in your workflows, keeping the SHA pins current.</li>
+<li><b>npm</b>: newer versions of your packages.</li>
+</ul>
+<p><code>groups</code> bundles all updates of each kind into one PR a week instead of one per package. <code>commit-message</code> sets the prefix, so its PRs are titled like <code>ci: bump the actions group</code> and <code>chore(deps): bump the dependencies group</code>, which pass your title check.</p>
+<p>Its PRs run the same checks as yours. When they're green, merge with <code>gh pr merge</code> and the PR's number, like <code>gh pr merge 7 --squash</code>.</p>`,
+
+settings:`<ul>
+<li><code>vulnerability-alerts</code>: turns on Dependabot alerts, which warn you when a package you use has a known security hole.</li>
+<li><code>automated-security-fixes</code>: Dependabot opens a PR with the fixed version as soon as one exists, without waiting for the weekly check.</li>
+<li><code>gh repo edit</code>: allows squash merges only, deletes a PR's branch after it merges, turns on auto-merge (merge once checks pass), and turns off the wiki you won't use.</li>
+<li><code>squash_merge_commit_title=PR_TITLE</code>: this one matters most. By default, a squashed PR with a single commit uses that commit's message as its title, not the PR title, so a checked title could be skipped. This makes main always use the checked PR title.</li>
+<li><code>squash_merge_commit_message=PR_BODY</code>: the PR description becomes the commit body.</li>
+</ul>
+<p>Squash merges also mean every commit on main is made and signed by GitHub, so main is Verified throughout.</p>`,
+
+public:`<p>These features are free on public repos only. On a private personal repo the API returns an error, which you can ignore; tick the step and move on.</p>
+<ul>
+<li><b>Secret scanning</b>: GitHub checks the repo for known formats of secrets from hundreds of providers and alerts you.</li>
+<li><b>Push protection</b>: stops a push that contains one of those secrets, before it becomes public. You can override it if it's a false alarm.</li>
+<li><b>Private vulnerability reporting</b>: gives the private report form that SECURITY.md points to.</li>
+</ul>
+<p>Your gitleaks hook and CI job cover the same risk on private repos, so you're protected either way.</p>`,
+
+plan:`<p>Rulesets and branch protection are free on public repos. On private repos owned by a personal account they need GitHub Pro. This prints your plan: <code>free</code> or <code>pro</code>.</p>
+<p>If you're on Free with a private repo, you have three options:</p>
+<ul>
+<li>Skip this phase for now. CI still runs and shows results on every PR; it just can't block a merge.</li>
+<li>Make the repo public when you're ready, then come back.</li>
+<li>Upgrade to Pro.</li>
+</ul>`,
+
+ruleset:`<p>A ruleset is a set of rules for branches. It's the newer, more flexible form of branch protection, and anyone with access can see what's enforced. <code>~DEFAULT_BRANCH</code> targets main, and follows it if you ever rename it.</p>
+<ul>
+<li><code>deletion</code> and <code>non_fast_forward</code>: main can't be deleted or force-pushed, so history can't be rewritten.</li>
+<li><code>required_signatures</code>: every commit on main must be signed.</li>
+<li><code>required_linear_history</code>: no merge commits, which fits squash-only merging.</li>
+<li><code>pull_request</code>: changes arrive only through a PR. Zero approvals are required because GitHub doesn't let you approve your own PR. Open review comments must be resolved.</li>
+<li><code>required_status_checks</code>: all six checks must pass, and with <code>strict</code> the branch must be up to date with main first, so you never merge something tested against old code.</li>
+</ul>
+<p>The check names must match the job names exactly. Nobody is on a bypass list, not even you, which is what keeps the rules honest. If you ever lock yourself out, you can edit or turn off the ruleset in the repo's settings.</p>`,
+
+prove:`<p>Trust, but check. <code>--allow-empty</code> makes a commit with no changes, just to have something to push.</p>
+<p>The push should fail with a message mentioning "Repository rule violations" and that changes must go through a pull request. That proves main is protected.</p>
+<p><code>git reset --soft HEAD~1</code> moves your branch back one commit, removing the test commit locally. <code>--soft</code> never touches your files, unlike <code>--hard</code>, which throws work away.</p>`,
+
+daily:`<p>This is the loop for every change from now on.</p>
+<ul>
+<li><code>git switch main && git pull</code>: start from the latest main.</li>
+<li><code>git switch -c feat/short-name</code>: a new branch. Naming it after the change type keeps your branch list readable.</li>
+<li><code>git add -p</code>: shows each change one piece at a time and asks whether to stage it (<code>y</code> yes, <code>n</code> no, <code>s</code> split smaller, <code>q</code> quit). It's slower than <code>-A</code>, and it's the best habit for clean commits, because you review every line.</li>
+<li><code>git commit</code>: opens your template.</li>
+<li><code>gh pr create --fill --title "..."</code>: opens a PR, filling the description from your commits. The title is what lands on main, so make it a good Conventional Commit.</li>
+<li><code>gh pr checks --watch</code>: follows the checks live.</li>
+<li><code>gh pr merge --squash --auto</code>: merges by itself once every check passes, then deletes the branch on GitHub.</li>
+</ul>
+<p>Afterwards, <code>git switch main && git pull</code> and <code>git branch -d feat/short-name</code> tidy up locally.</p>`,
+
+ship:`<p>Releasing is merging the Release PR.</p>
+<ul>
+<li><code>n=$(gh pr list ...)</code>: finds the open Release PR by the label release-please puts on it, and saves its number in <code>n</code>. If <code>echo</code> prints nothing, there's no Release PR yet: that appears only after a <code>feat:</code> or <code>fix:</code> commit lands on main.</li>
+<li><code>gh pr view "$n"</code>: read the proposed version and changelog. If a commit landed with the wrong type, fix it now: edit the Release PR's notes, or land a follow-up commit.</li>
+<li><code>gh pr merge "$n" --squash</code>: merge it. release-please runs again, sees the merged release, creates the tag and publishes the GitHub release.</li>
+<li><code>git pull --tags</code>: brings the new tag and version bump to your Mac.</li>
+<li><code>gh release list</code>: confirms it's there.</li>
+</ul>`,
+
+audit:`<p>A quick health check you can run any time. It lists the last 20 commits on main as three columns: the short ID, whether GitHub verified the signature, and the first line of the message.</p>
+<p>The <code>--jq</code> part picks those fields: <code>.sha[0:7]</code> shortens the ID, <code>split("\\n")[0]</code> keeps just the subject line, and <code>@tsv</code> separates the columns with tabs.</p>
+<p>Every line should say <code>true</code>. Squash merges, Release PRs and Dependabot merges are all committed by GitHub itself, signed with GitHub's key, so they're Verified too. A <code>false</code> is worth looking into straight away.</p>`
+};
+
+const PHASES = [
+{id:"tools",title:"Get your tools ready",intro:"Everything here runs in Terminal on your Mac.",steps:[
+ {id:"brew",t:"Check Homebrew",why:"Homebrew installs and updates developer tools on macOS. You'll use it for git, the GitHub CLI and two security helpers.",
+  code:R`brew --version
+# "command not found"? Install it from https://brew.sh, then come back.`},
+ {id:"install",t:"Install git, GitHub CLI and helpers",why:"macOS ships an older Apple git; Homebrew's is current. gh lets you do GitHub work from the terminal instead of clicking around the site. gitleaks catches secrets before they're committed, pinact locks Actions to exact versions later, and fnm installs Node.js.",
+  code:R`brew install git gh gitleaks pinact fnm
+hash -r
+which git        # expect /opt/homebrew/bin/git
+git --version    # 2.34 or newer is needed for SSH signing
+gh --version
+
+# Node.js, through fnm, so each project can pick its version
+echo 'eval "$(fnm env --use-on-cd --shell zsh)"' >> ~/.zshrc
+source ~/.zshrc
+fnm install 24
+fnm default 24
+node --version   # expect v24.x`}
+]},
+{id:"connect",title:"Connect to GitHub securely",intro:"One SSH key, protected by a passphrase, handles both signing in and signing commits.",steps:[
+ {id:"key",t:"Make an SSH key for GitHub",why:"An SSH key proves it's you without a password crossing the network. ed25519 is the modern, strong key type. Give it a passphrase when asked; Keychain remembers it so you type it once. The comment is your Mac's name, not your email, so nothing personal is baked into the key.",
+  code:R`mkdir -p ~/.ssh && chmod 700 ~/.ssh
+ssh-keygen -t ed25519 -C "github-$(scutil --get LocalHostName)" -f ~/.ssh/id_ed25519_github
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github`},
+ {id:"sshcfg",t:"Tell SSH to use that key for GitHub",why:"IdentitiesOnly stops SSH from offering every key you own to GitHub, and the Keychain lines load your passphrase automatically.",
+  note:"If you've set up SSH before, open <code>~/.ssh/config</code> first and make sure there isn't already a <code>Host github.com</code> block.",
+  code:R`cat >> ~/.ssh/config <<'EOF'
+
+Host github.com
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ed25519_github
+  IdentitiesOnly yes
+EOF
+chmod 600 ~/.ssh/config`},
+ {id:"login",t:"Sign in with gh and upload the key",why:"--web signs you in through the browser, so your password never touches the terminal. The extra scope lets gh upload a signing key later. When gh asks which public key to upload, pick id_ed25519_github.pub.",
+  code:R`gh auth login --hostname github.com --git-protocol ssh --web --scopes admin:ssh_signing_key
+ssh -T git@github.com
+# Expect: "Hi <you>! You've successfully authenticated..."
+
+# Already signed in to gh from before? Use these two instead of gh auth login:
+# gh auth refresh -h github.com -s admin:ssh_signing_key
+# gh ssh-key add ~/.ssh/id_ed25519_github.pub --type authentication --title "MacBook"`}
+]},
+{id:"identity",title:"Your identity and Verified commits",intro:"This phase is what puts the green Verified badge on your commits and keeps your real email out of them.",steps:[
+ {id:"emailpriv",t:"Turn on email privacy on GitHub",why:"Every commit records an email address, publicly and forever. GitHub gives you a private noreply address and can refuse pushes that would leak your real one. These two switches only exist on the website.",
+  note:'Open <a href="https://github.com/settings/emails">github.com/settings/emails</a> and tick <b>Keep my email addresses private</b> and <b>Block command line pushes that expose my email</b>.'},
+ {id:"ident",t:"Set your name and noreply email in git",why:"The email comes straight from GitHub's API, so there's no typo. The number in it ties commits to your account even if you rename it later. Your name is public in every commit, so a handle is fine if you prefer.",
+  code:R`git config --global user.name "{{name}}"
+git config --global user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"
+git config --global user.email    # check: 12345678+you@users.noreply.github.com`},
+ {id:"defaults",t:"Set sensible git defaults",why:"main as the default branch, first pushes that set up tracking on their own, pulls that rebase instead of making merge noise, pruning of deleted remote branches, and one global ignore for macOS clutter.",
+  code:R`git config --global init.defaultBranch main
+git config --global push.autoSetupRemote true
+git config --global pull.rebase true
+git config --global fetch.prune true
+printf '.DS_Store\n.AppleDouble\n.LSOverride\n' >> ~/.gitignore_global
+git config --global core.excludesFile ~/.gitignore_global`},
+ {id:"sign",t:"Sign every commit with your SSH key",why:"Signed commits are what put the Verified badge on GitHub. Each commit carries a signature only your key can make, and GitHub checks it against the key on your account. Git can sign with the SSH key you already have, which is far simpler than GPG on a Mac.",
+  code:R`git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519_github.pub
+git config --global commit.gpgsign true
+git config --global tag.gpgsign true`},
+ {id:"allowed",t:"Let git check signatures locally",why:"Git needs a list of keys it trusts so git log can say \"Good signature\" on your Mac, before GitHub ever sees the commit.",
+  code:R`echo "$(git config --global user.email) namespaces=\"git\" $(cat ~/.ssh/id_ed25519_github.pub)" >> ~/.ssh/allowed_signers
+git config --global gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers`},
+ {id:"sigkey",t:"Upload the same key as a signing key",why:"GitHub keeps sign-in keys and signing keys in separate lists. The same key can sit in both.",
+  code:R`gh ssh-key add ~/.ssh/id_ed25519_github.pub --type signing --title "MacBook signing"
+gh ssh-key list`},
+ {id:"vigilant",t:"Turn on vigilant mode",why:"With vigilant mode on, any commit that uses your name but isn't signed by your key shows as Unverified, so a forged commit stands out. Older unsigned commits will show Unverified too, which is expected.",
+  note:'Open <a href="https://github.com/settings/keys">github.com/settings/keys</a> and tick <b>Flag unsigned commits as unverified</b>.'}
+]},
+{id:"local",title:"Create the Next.js project",intro:"Every command here fills in from the boxes at the top.",steps:[
+ {id:"setup",t:"Fill in the repo name, your name and a description at the top",why:"The commands on this page fill in from those boxes, so you can copy and paste them as they are."},
+ {id:"scaffold",t:"Scaffold the app with create-next-app",why:"create-next-app is the Next.js team's own starter, so you begin from their recommended setup: the App Router, TypeScript, ESLint and an @/ import alias. --no-tailwind keeps it to plain CSS, and --disable-git stops it making an unsigned, non-conventional first commit, because you'll make that yourself. If it asks anything else, the default answer is fine.",
+  code:R`mkdir -p ~/code && cd ~/code
+npx create-next-app@latest {{repo}} --typescript --eslint --app --src-dir \
+  --import-alias "@/*" --use-npm --no-tailwind --disable-git
+cd {{repo}}
+git init
+git status    # expect: On branch main, No commits yet`},
+ {id:"telemetry",t:"Turn off Next.js telemetry",why:"Next.js sends anonymous usage data by default. Turning it off is a small privacy win; CI turns it off too.",
+  code:R`npx next telemetry disable`},
+ {id:"node",t:"Pin the Node version",why:"An .nvmrc file tells your Mac (through nvm or fnm) and CI to use the same Node version, so \"works on my machine\" means the same thing everywhere. Node 24 is the current long-term support line, and the last line gives TypeScript the matching Node 24 type definitions.",
+  code:R`echo 24 > .nvmrc
+node --version    # expect v24.x
+npm install --save-dev @types/node@24`},
+ {id:"ignore",t:"Check the .gitignore",why:"create-next-app already ignores node_modules, the .next build folder and every .env file. The extra line lets you commit a .env.example that lists the variables without their values.",
+  code:R`cat .gitignore
+printf '\n# Allow a template of env vars, never the real values\n!.env.example\n' >> .gitignore`},
+ {id:"tsstrict",t:"Tighten TypeScript",why:"create-next-app already turns on strict mode. Matt Pocock's cheat sheet adds two more checks worth having from day one: array and object lookups may be undefined until you check, and overriding a class method must say so.",
+  code:R`node -e '
+const fs = require("fs");
+const tsconfig = JSON.parse(fs.readFileSync("tsconfig.json", "utf8"));
+Object.assign(tsconfig.compilerOptions, {
+  strict: true,
+  noUncheckedIndexedAccess: true,
+  noImplicitOverride: true
+});
+fs.writeFileSync("tsconfig.json", JSON.stringify(tsconfig, null, 2) + "\n");
+'
+npx next typegen    # generates Next's route types, which tsc needs
+npx tsc --noEmit    # no output means no type errors`},
+ {id:"prettier",t:"Add Prettier for formatting",why:"Prettier settles formatting so you never debate it, and ESLint is left to catch real mistakes. The config sets your style: no semicolons and single quotes. Everything else stays on Prettier's defaults.",
+  code:R`npm install --save-dev --save-exact prettier
+cat > .prettierrc.json <<'EOF'
+{
+  "semi": false,
+  "singleQuote": true
+}
+EOF
+printf '.next\nnode_modules\ncoverage\nCHANGELOG.md\npackage-lock.json\n' > .prettierignore
+npx prettier --write .`},
+ {id:"css",t:"Set up vanilla CSS the modern way",why:"Next.js supports plain CSS with no extra tools: one global stylesheet for a reset and design tokens, and a CSS Module per component so class names never clash. Stylelint's standard config catches mistakes and outdated syntax. Its class-name rule is switched off because CSS Modules use camelCase.",
+  note:'The reset below is a short version of <a href="https://www.joshwcomeau.com/css/custom-css-reset/">Josh Comeau\'s custom CSS reset</a>; his article explains each line.',
+  code:R`cat > src/app/reset.css <<'EOF'
+/* Based on Josh Comeau's custom CSS reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  text-size-adjust: none;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+EOF
+cat > src/app/tokens.css <<'EOF'
+:root {
+  --color-bg: #ffffff;
+  --color-text: #14161a;
+  --color-accent: #0b5d63;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0d1416;
+    --color-text: #e6eced;
+    --color-accent: #72c9ce;
+  }
+}
+EOF
+# Load them first in src/app/layout.tsx, above the existing globals.css import:
+#   import './reset.css'
+#   import './tokens.css'
+# (npx prettier --write . in the next steps reformats the starter files to your style)
+
+npm install --save-dev stylelint stylelint-config-standard
+cat > .stylelintrc.json <<'EOF'
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "selector-class-pattern": null
+  }
+}
+EOF
+printf '.next\nnode_modules\ncoverage\n' > .stylelintignore
+npx stylelint "**/*.css" --fix`},
+ {id:"vitest",t:"Add Vitest and React Testing Library",why:"This is the setup the Next.js docs recommend for unit tests. Testing Library has you find elements the way a person would, by role and visible text, so tests keep passing when you refactor and fail when the user would notice something broke.",
+  code:R`npm install --save-dev vitest @vitejs/plugin-react jsdom \
+  @testing-library/react @testing-library/dom vite-tsconfig-paths
+cat > vitest.config.mts <<'EOF'
+import { defineConfig } from 'vitest/config'
+import react from '@vitejs/plugin-react'
+import tsconfigPaths from 'vite-tsconfig-paths'
+
+export default defineConfig({
+  plugins: [tsconfigPaths(), react()],
+  test: { environment: 'jsdom' },
+})
+EOF
+mkdir -p src/components
+cat > src/components/Greeting.module.css <<'EOF'
+.greeting {
+  color: var(--color-accent);
+}
+EOF
+cat > src/components/Greeting.tsx <<'EOF'
+import styles from './Greeting.module.css'
+
+type GreetingProps = { name: string }
+
+export function Greeting({ name }: GreetingProps) {
+  return <h1 className={styles.greeting}>Hello, {name}</h1>
+}
+EOF
+cat > src/components/Greeting.test.tsx <<'EOF'
+import { render, screen } from '@testing-library/react'
+import { expect, test } from 'vitest'
+import { Greeting } from './Greeting'
+
+test('greets the person by name', () => {
+  render(<Greeting name="Ada" />)
+  expect(
+    screen.getByRole('heading', { level: 1, name: 'Hello, Ada' }),
+  ).toBeDefined()
+})
+EOF`},
+ {id:"scripts",t:"Name the scripts CI will run",why:"One script per check, so your Mac and CI run exactly the same commands. Run them all now; every one should pass before your first commit.",
+  code:R`npm pkg set \
+  scripts.lint="eslint ." \
+  scripts.lint:css="stylelint \"**/*.css\"" \
+  scripts.format="prettier --write ." \
+  scripts.format:check="prettier --check ." \
+  scripts.typecheck="next typegen && tsc --noEmit" \
+  scripts.test="vitest run" \
+  scripts.test:watch="vitest"
+npx prettier --write .
+npm run lint && npm run lint:css && npm run format:check && npm run typecheck && npm test && npm run build`},
+ {id:"editorconfig",t:"Add .editorconfig",why:"Keeps whitespace and line endings consistent in every editor, which keeps diffs about real changes.",
+  code:R`cat > .editorconfig <<'EOF'
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+EOF`},
+ {id:"license",t:"Choose a license",why:"With no license file, nobody else may legally use your code. That's fine while it's private. For open source, MIT is short and permissive, and Apache-2.0 adds patent protection; choosealicense.com compares the options.",
+  code:R`gh api /licenses/mit --jq .body \
+  | sed -e "s/\[year\]/$(date +%Y)/" -e "s/\[fullname\]/{{name}}/" > LICENSE
+
+# Prefer Apache-2.0?  gh api /licenses/apache-2.0 --jq .body > LICENSE`},
+ {id:"security",t:"Add SECURITY.md",why:"Tells people how to report a vulnerability privately instead of in a public issue. GitHub shows this file on the repo's Security tab.",
+  code:R`cat > SECURITY.md <<'EOF'
+# Security policy
+
+## Supported versions
+
+Only the latest release receives security fixes.
+
+## Reporting a vulnerability
+
+Please don't open a public issue for security problems.
+Use GitHub's private reporting instead: open the Security tab of this
+repository and choose "Report a vulnerability".
+
+Include what you found, how to reproduce it, and what impact you expect.
+You'll get a reply within 7 days, and credit in the release notes if you'd like it.
+EOF`},
+ {id:"readme",t:"Write a thoughtful README",why:"Tom Preston-Werner's advice is to write the README first, because explaining the project clarifies it. A good one answers four questions in order: what is it, why should I care, how do I run it, how do I help. Write \"Why this exists\" in your own words; it's the part people remember. create-next-app made a README already; this replaces it.",
+  code:R`cat > README.md <<'EOF'
+# {{repo}}
+
+{{desc}}
+
+[![CI](https://github.com/OWNER/{{repo}}/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/{{repo}}/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/OWNER/{{repo}})](https://github.com/OWNER/{{repo}}/releases)
+
+## Why this exists
+
+<!-- Two or three sentences: the problem, who it's for, and what makes this
+     different from what's already out there. Write this one yourself. -->
+
+## Quick start
+
+Needs Node 24 (see .nvmrc).
+
+~~~sh
+git clone git@github.com:OWNER/{{repo}}.git
+cd {{repo}}
+npm ci
+npm run dev
+~~~
+
+Then open http://localhost:3000.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) with the App Router, React and TypeScript in strict mode
+- Vanilla CSS: a global reset and design tokens, plus CSS Modules per component
+- Vitest and React Testing Library for tests
+- ESLint, Stylelint and Prettier for code quality
+
+## Development
+
+1. Run @@git config core.hooksPath .githooks@@ once after cloning, so the
+   commit message and secret checks run on your machine.
+2. @@npm run dev@@ starts the app, @@npm run test:watch@@ reruns tests as you work.
+3. Before pushing: @@npm run lint && npm run lint:css && npm run typecheck && npm test@@
+
+### Commit messages
+
+This project follows [Conventional Commits](https://www.conventionalcommits.org).
+Examples: @@feat: add export to CSV@@, @@fix(api): handle empty body@@.
+
+### Releases
+
+Versions and the changelog are automatic. [release-please](https://github.com/googleapis/release-please)
+opens a Release PR from the commits on main; merging it tags the release.
+
+## Security
+
+Please report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
+
+## License
+
+See [LICENSE](LICENSE).
+EOF
+sed -i '' "s/OWNER/$(gh api user --jq .login)/g" README.md
+npx prettier --write README.md`}
+]},
+{id:"cc",title:"Conventional Commits",intro:"Learn the format before your first commit, then let a hook check every message for you.",steps:[
+ {id:"cclearn",t:"Learn the format",why:"Conventional Commits is a small, shared grammar for commit messages. Humans can scan history, and tools can read it to decide the next version number and write the changelog.",
+  lesson:`<pre>&lt;type&gt;(&lt;optional scope&gt;): &lt;description&gt;
+
+&lt;optional body: why the change was made&gt;
+
+&lt;optional footer: BREAKING CHANGE: ..., Refs: #12&gt;</pre>
+<table>
+<tr><td>feat</td><td>A new feature. Bumps the minor version (1.2.0 → 1.3.0).</td></tr>
+<tr><td>fix</td><td>A bug fix. Bumps the patch version (1.2.0 → 1.2.1).</td></tr>
+<tr><td>docs</td><td>Documentation only.</td></tr>
+<tr><td>style</td><td>Formatting, no change in behaviour.</td></tr>
+<tr><td>refactor</td><td>Restructures code without changing behaviour.</td></tr>
+<tr><td>perf</td><td>Makes something faster.</td></tr>
+<tr><td>test</td><td>Adds or fixes tests.</td></tr>
+<tr><td>build</td><td>Build system or dependencies.</td></tr>
+<tr><td>ci</td><td>CI configuration and workflows.</td></tr>
+<tr><td>chore</td><td>Upkeep that fits nothing above.</td></tr>
+<tr><td>revert</td><td>Undoes an earlier commit.</td></tr>
+</table>
+<p>Add <code>!</code> after the type, or a <code>BREAKING CHANGE:</code> footer, for a change that breaks users. That bumps the major version (before 1.0.0 it bumps the minor instead).</p>
+<pre>feat(auth): add passkey sign-in
+fix: stop crash when the config file is empty
+docs: explain how to run the tests
+refactor(api)!: rename /users to /accounts</pre>
+<p>Write the description in the imperative ("add", not "added"), lowercase, with no full stop, and keep the first line to 72 characters. Use the body to explain what and why, not how. These come from <a href="https://cbea.ms/git-commit/">Chris Beams' "How to Write a Git Commit Message"</a>, the article most teachers point to; the format itself is the <a href="https://www.conventionalcommits.org">Conventional Commits spec</a>.</p>`},
+ {id:"template",t:"Add a commit message template",why:"When you run git commit without -m, your editor opens with this reminder already in place. Lines starting with # are dropped from the final message.",
+  code:R`cat > .gitmessage <<'EOF'
+
+# <type>(<optional scope>): <what changed, imperative, max 72 chars>
+#
+# Why was this change needed? Wrap the body at 72 characters.
+#
+# BREAKING CHANGE: <what breaks>      Refs: #123
+# Types: feat fix docs style refactor perf test build ci chore revert
+EOF
+git config commit.template .gitmessage`},
+ {id:"hooks",t:"Add hooks that check every commit",why:"Two small scripts run on your Mac at commit time. One rejects messages that don't follow the format. The other runs gitleaks on what you're committing, so a pasted API key never makes it into history. They live in the repo, so they're versioned like everything else.",
+  code:R`mkdir -p .githooks
+cat > .githooks/commit-msg <<'EOF'
+#!/bin/sh
+# Rejects commit messages that don't follow Conventional Commits.
+first=$(grep -v '^#' "$1" | head -n 1)
+case "$first" in
+  "Merge "*|"Revert "*|"fixup! "*|"squash! "*) exit 0 ;;
+esac
+types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+if ! printf '%s\n' "$first" | grep -Eq "^($types)(\([a-z0-9._/-]+\))?!?: [^ ].*"; then
+  echo "Commit message must look like: type(scope): description" >&2
+  echo "  e.g.  feat: add login page   or   fix(api): handle empty body" >&2
+  echo "Got:    $first" >&2
+  exit 1
+fi
+if [ %{#first} -gt 72 ]; then
+  echo "First line is %{#first} characters; keep it to 72 or fewer." >&2
+  exit 1
+fi
+EOF
+cat > .githooks/pre-commit <<'EOF'
+#!/bin/sh
+# Blocks commits that contain secrets.
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner || exit 1
+else
+  echo "gitleaks isn't installed, so the secret scan was skipped (brew install gitleaks)" >&2
+fi
+EOF
+chmod +x .githooks/*
+git config core.hooksPath .githooks
+
+# Try it: this should be rejected
+git commit --allow-empty -m "updated stuff"`}
+]},
+{id:"first",title:"First commit and push",intro:"Your first signed commit, and the repo appears on GitHub.",steps:[
+ {id:"commit1",t:"Review and make your first commit",why:"Read what git status lists before every commit: nothing secret, nothing huge, nothing you didn't mean to add. Your Mac may ask for the key passphrase once.",
+  code:R`git add -A
+git status
+git commit -m "chore: initial project setup"
+git log --show-signature -1
+# Expect: Good "git" signature for <your noreply email>`},
+ {id:"create",t:"Create the repo on GitHub and push",why:"--private keeps it hidden until you decide otherwise (gh repo edit --visibility public, later). --source and --push connect your folder to GitHub and upload it in one go.",
+  code:R`gh repo create {{repo}} --private --source=. --remote=origin --description "{{desc}}" --push`},
+ {id:"verified",t:"Confirm GitHub shows Verified",why:"This asks GitHub directly what it thinks of your commit. gh fills in {owner} and {repo} from the folder you're in.",
+  code:R`gh api repos/{owner}/{repo}/commits/main --jq '.commit.verification | {verified, reason}'
+# Expect: "verified": true, "reason": "valid"`}
+]},
+{id:"ci",title:"Lint, tests and secret checks in CI",intro:"GitHub Actions runs the same checks on every pull request, on GitHub's machines.",steps:[
+ {id:"ciyml",t:"Add the CI workflow",why:"The workflow token is read-only, checkout doesn't keep credentials around, and each job has a time limit. The job names (lint, typecheck, test, build, secrets) become the required checks later. npm ci installs exactly what package-lock.json says, and builds run with telemetry off.",
+  code:R`mkdir -p .github/workflows
+cat > .github/workflows/ci.yml <<'EOF'
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-%{{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run lint:css
+      - run: npm run format:check
+
+  typecheck:
+    name: typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: %{{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+EOF`},
+ {id:"prtitle",t:"Add the PR title check",why:"You'll squash-merge, so each PR's title becomes the commit on main, and that commit is what release-please reads. This check holds PR titles to the same format your hook enforces locally.",
+  code:R`cat > .github/workflows/pr-title.yml <<'EOF'
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  title:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: %{{ secrets.GITHUB_TOKEN }}
+EOF`},
+ {id:"cipush",t:"Commit, push and watch it run",why:"Pushing straight to main is fine for now; once main is protected, everything goes through a pull request.",
+  code:R`git add .github
+git commit -m "ci: add lint, test, secret scan and PR title checks"
+git push
+gh run watch`}
+]},
+{id:"release",title:"Automatic versions and tags",intro:"release-please turns your commit messages into version numbers, a changelog and tags.",steps:[
+ {id:"rpwhy",t:"Understand why release-please",why:"It watches main and keeps one Release PR open with the next version and a changelog built from your feat and fix commits. When you merge that PR, it tags the commit (v0.1.0) and publishes a GitHub release.",
+  note:"I chose it over semantic-release because nothing ever pushes straight to main, which works with the protection rules in phase 10. You also review every release before it happens, it needs no package-registry tokens, and it works for any language."},
+ {id:"rpcfg",t:"Add the release-please config",why:"Before 1.0.0, a breaking change bumps the minor number (0.1 → 0.2) instead of jumping to 1.0, so 1.0 happens when you decide.",
+  code:R`cat > release-please-config.json <<'EOF'
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    ".": {
+      "release-type": "{{rtype}}",
+      "bump-minor-pre-major": true,
+      "include-component-in-tag": false,
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}
+EOF
+echo '{ ".": "0.0.0" }' > .release-please-manifest.json
+npm pkg set version=0.0.0    # start from zero so the manifest and package.json agree`},
+ {id:"rpyml",t:"Add the release workflow",why:"The workflow starts with no permissions at all, and only this one job gets write access, because it's the only one that needs it.",
+  code:R`cat > .github/workflows/release-please.yml <<'EOF'
+name: release-please
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          token: %{{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+EOF`},
+ {id:"rpperm",t:"Let workflows open pull requests",why:"This keeps every workflow token read-only by default, and allows release-please to open its Release PR. GitHub's setting is called \"approve\", but your rules will still require passing checks.",
+  code:R`gh api -X PUT repos/{owner}/{repo}/actions/permissions/workflow \
+  -f default_workflow_permissions=read \
+  -F can_approve_pull_request_reviews=true`},
+ {id:"rppush",t:"Commit and push",why:"Nothing to release yet: release-please opens its first Release PR after your first feat or fix commit lands on main.",
+  code:R`git add release-please-config.json .release-please-manifest.json .github/workflows/release-please.yml
+git commit -m "ci: add release-please for versions and changelog"
+git push`},
+ {id:"rptoken",t:"Optional: a token so checks run on Release PRs",why:"GitHub doesn't start workflows on PRs opened with the built-in token, so your required checks would sit waiting on Release PRs. A fine-grained token limited to this one repo fixes that. The workflow picks it up automatically once the secret exists.",
+  note:'Create it at <a href="https://github.com/settings/personal-access-tokens/new">github.com/settings/personal-access-tokens/new</a>: only this repository, Contents, Pull requests and Issues set to read and write, and an expiry date (90 days is a good habit). Then run the command below and paste the token when it asks; it isn\'t shown on screen or saved in your shell history.',
+  code:R`gh secret set RELEASE_PLEASE_TOKEN`}
+]},
+{id:"harden",title:"Harden the supply chain",intro:"The code you run in CI is part of your project, so it gets the same care.",steps:[
+ {id:"pin",t:"Pin every action to an exact commit",why:"A tag like @v4 can be moved by whoever controls that action, so a hijacked action could change under you overnight. A commit SHA can't be moved. pinact swaps each tag for its SHA and keeps the version as a comment so it stays readable.",
+  code:R`pinact run
+git diff .github      # each uses: line now ends in @<sha> # v4.x.x
+git commit -am "ci: pin actions to commit SHAs"
+git push`},
+ {id:"dependabot",t:"Add Dependabot for actions and dependencies",why:"Dependabot opens PRs when a pinned action or a dependency has an update, and it keeps the SHA pins and comments current. The commit prefixes make its PR titles pass your title check.",
+  code:R`cat > .github/dependabot.yml <<'EOF'
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: {{eco}}
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      dependencies:
+        patterns: ["*"]
+EOF
+git add .github/dependabot.yml
+git commit -m "ci: add dependabot for actions and dependencies"
+git push`},
+ {id:"settings",t:"Turn on security alerts and tidy merge settings",why:"Alerts and automatic security fixes tell you when a dependency has a known hole. Squash-only merging gives main one clean, signed commit per PR, titled with your checked PR title.",
+  code:R`gh api -X PUT repos/{owner}/{repo}/vulnerability-alerts
+gh api -X PUT repos/{owner}/{repo}/automated-security-fixes
+gh repo edit --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false \
+  --delete-branch-on-merge --enable-auto-merge --enable-wiki=false
+gh api -X PATCH repos/{owner}/{repo} \
+  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY`},
+ {id:"public",t:"If the repo is public: secret scanning and private reporting",why:"On public repos these are free: GitHub blocks pushes that contain known secret formats, and people can report vulnerabilities privately. Private personal repos don't get secret scanning, which is why your gitleaks hook and CI job are there. Tick this step once it's done or doesn't apply.",
+  code:R`gh api -X PATCH repos/{owner}/{repo} \
+  -f 'security_and_analysis[secret_scanning][status]=enabled' \
+  -f 'security_and_analysis[secret_scanning_push_protection][status]=enabled'
+gh api -X PUT repos/{owner}/{repo}/private-vulnerability-reporting`}
+]},
+{id:"protect",title:"Protect main",intro:"After this, nothing reaches main without a pull request, passing checks and signed commits.",steps:[
+ {id:"plan",t:"Check your plan allows rulesets",why:"Rulesets on a private repo need GitHub Pro or a paid organization; public repos get them free. If you're on Free with a private repo, skip this phase for now and come back when the repo goes public or you upgrade.",
+  code:R`gh api user --jq .plan.name`},
+ {id:"ruleset",t:"Create the main ruleset",why:"Blocks deleting main and rewriting its history, and requires signed commits, a linear history, a pull request and all six checks passing on an up-to-date branch. Zero approvals are required because you work alone, and GitHub won't let you approve your own PR.",
+  code:R`cat > /tmp/main-ruleset.json <<'EOF'
+{
+  "name": "Protect main",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    { "type": "required_signatures" },
+    { "type": "required_linear_history" },
+    { "type": "pull_request", "parameters": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": true } },
+    { "type": "required_status_checks", "parameters": {
+        "strict_required_status_checks_policy": true,
+        "required_status_checks": [
+          { "context": "lint" }, { "context": "typecheck" },
+          { "context": "test" }, { "context": "build" },
+          { "context": "secrets" }, { "context": "PR title" } ] } }
+  ]
+}
+EOF
+gh api -X POST repos/{owner}/{repo}/rulesets --input /tmp/main-ruleset.json
+gh api repos/{owner}/{repo}/rulesets --jq '.[] | {id, name, enforcement}'`},
+ {id:"prove",t:"Prove it works",why:"A direct push to main should now be refused. The last line removes the test commit locally and leaves your files untouched.",
+  code:R`git commit --allow-empty -m "test: try pushing straight to main"
+git push          # expect: rejected, changes must be made through a pull request
+git reset --soft HEAD~1`}
+]},
+{id:"loop",title:"Your everyday loop",intro:"This is how every change works from now on.",steps:[
+ {id:"daily",t:"Branch, commit, open a PR, merge",why:"git add -p lets you review each piece before you stage it, which is the single best habit for clean commits. --auto merges the PR on its own once every check passes.",
+  code:R`git switch main && git pull
+git switch -c feat/short-name
+# ...edit code...
+git add -p
+git commit                 # opens your template
+git push
+gh pr create --fill --title "feat: describe the change"
+gh pr checks --watch
+gh pr merge --squash --auto`},
+ {id:"ship",t:"Ship a release",why:"Read the Release PR's changelog and version before merging. Merging it is the release: tag, GitHub release and CHANGELOG.md all update together.",
+  code:R`# Finds the open Release PR's number (empty if there isn't one yet)
+n=$(gh pr list --label "autorelease: pending" --json number --jq '.[0].number')
+echo "Release PR: $n"
+gh pr view "$n"
+gh pr merge "$n" --squash
+git switch main && git pull --tags
+gh release list`},
+ {id:"audit",t:"Check that every commit is Verified",why:"A quick audit you can run any time: short SHA, verified or not, and the first line of each message.",
+  code:R`gh api 'repos/{owner}/{repo}/commits?per_page=20' \
+  --jq '.[] | [.sha[0:7], .commit.verification.verified, (.commit.message | split("\n")[0])] | @tsv'`}
+]}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "repoPlan.v1", QKEY = "repoPlan.qa";
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const saved = load(KEY, null);
+const S = saved || { done:{}, ctx:{repo:"", name:"", desc:""} };
+S.done ||= {}; S.ctx ||= {};
+const hadLocalCtx = !!saved;
+const allSteps = PHASES.flatMap(p => p.steps);
+
+function ctx() {
+  const c = S.ctx;
+  return { repo: c.repo || "my-project", name: c.name || "Your Name", desc: c.desc || "What this project does", ...C0 };
+}
+function codeOf(s, C) {
+  const raw = s.code && (s.code);
+  if (!raw) return "";
+  return raw.replace(/\{\{(\w+)\}\}/g, (m, k) => k in C ? C[k] : m).replace(/%\{/g, "${").replace(/@@/g, "`");
+}
+
+function render() {
+  const C = ctx();
+  ctxSeen = { ...S.ctx };
+  $("plan").innerHTML = PHASES.map((p, i) => `
+  <section class="phase" id="${p.id}">
+    <div class="phead"><h2>${i + 1}. ${esc(p.title)}</h2><span data-count="${p.id}"></span></div>
+    <p class="intro">${esc(p.intro)}</p>
+    <ol class="steps">${p.steps.map(s => {
+      const code = codeOf(s, C);
+      return `<li class="step${S.done[s.id] ? " done" : ""}" id="st-${s.id}">
+        <label class="tick"><input type="checkbox" data-id="${s.id}"${S.done[s.id] ? " checked" : ""}><span class="t">${esc(s.t)}</span></label>
+        <div class="body">
+          ${s.why ? `<p class="why">${esc(s.why)}</p>` : ""}
+          ${s.lesson ? `<div class="lesson">${s.lesson}</div>` : ""}
+          ${s.note ? `<p class="note">${s.note}</p>` : ""}
+          ${code ? `<div class="code"><button class="copy" type="button">Copy</button><pre><code>${esc(code)}</code></pre></div>` : ""}
+          ${EXPL[s.id] ? `<details class="more" data-x="${s.id}"${openX.has(s.id) ? " open" : ""}><summary>Explain this step in detail</summary><div class="expl">${EXPL[s.id]}</div></details>` : ""}
+          <button class="ask" type="button" data-ask="${s.id}" aria-expanded="false">Ask Claude about this step</button>
+          <div class="inask" data-for="${s.id}" hidden>
+            <textarea aria-label="Your question about this step" placeholder="Your question (optional)"></textarea>
+            <div class="row"><button class="ibtn" type="button" data-open="${s.id}">Copy and open Claude</button><span class="imsg" role="status"></span></div>
+          </div>
+        </div></li>`;
+    }).join("")}</ol>
+  </section>`).join("");
+  counts();
+}
+
+function counts() {
+  let total = 0, done = 0;
+  const links = PHASES.map((p, i) => {
+    const d = p.steps.filter(s => S.done[s.id]).length;
+    total += p.steps.length; done += d;
+    const el = document.querySelector(`[data-count="${p.id}"]`);
+    if (el) el.textContent = `${d} of ${p.steps.length} done`;
+    return `<a href="#${p.id}" class="${d === p.steps.length ? "full" : ""}">${i + 1}. ${esc(p.title)}<small>${d}/${p.steps.length}</small></a>`;
+  });
+  $("nav").innerHTML = links.join("");
+  $("pbar").style.width = (total ? done / total * 100 : 0) + "%";
+  $("ptext").textContent = `${done} of ${total} steps done`;
+}
+
+function setSync(t) { $("sync").textContent = t; }
+
+function remoteTick() {}
+function remotePref() {}
+const openX = new Set();
+setSync("Ticks are saved in this browser.");
+
+// ---- inputs ----
+function fillInputs() { for (const k of ["repo", "name", "desc"]) $(k).value = S.ctx[k] || ""; }
+fillInputs();
+for (const k of ["repo", "name", "desc"]) {
+  $(k).addEventListener("input", () => { S.ctx[k] = $(k).value.trim(); store(KEY, S); render(); });
+  $(k).addEventListener("change", remotePref);
+}
+
+document.addEventListener("change", e => {
+  const id = e.target.dataset?.id;
+  if (!id) return;
+  const on = e.target.checked;
+  if (on) S.done[id] = true; else delete S.done[id];
+  e.target.closest(".step").classList.toggle("done", on);
+  store(KEY, S); counts(); remoteTick(id, on);
+});
+
+document.addEventListener("toggle", e => {
+  const id = e.target.dataset?.x;
+  if (id) e.target.open ? openX.add(id) : openX.delete(id);
+}, true);
+
+document.addEventListener("click", e => {
+  const cp = e.target.closest(".copy");
+  if (cp) {
+    const text = cp.nextElementSibling.textContent;
+    navigator.clipboard.writeText(text).then(() => { cp.textContent = "Copied"; setTimeout(() => cp.textContent = "Copy", 1500); })
+      .catch(() => { const r = document.createRange(); r.selectNodeContents(cp.nextElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent = "Press ⌘C"; });
+    return;
+  }
+});
+
+// ---- ask Claude about a step ----
+const strip = h => h.replace(/<li>/g, "- ").replace(/<\/(p|li|ul)>/g, "\n").replace(/<[^>]+>/g, "")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+  .replace(/\n{3,}/g, "\n\n").trim();
+function stepContext(s, question) {
+  const code = codeOf(s, ctx());
+  const fence = "`".repeat(3);
+  return [
+    "I'm following a checklist to set up a new GitHub repository on a Mac (Next.js, TypeScript, React and vanilla CSS, with signed commits, Conventional Commits, GitHub Actions and release-please). I'm learning as I go. Here's the step I'm on:",
+    "",
+    "Step: " + s.t,
+    s.why ? "Why: " + s.why : "",
+    s.note ? "Note: " + strip(s.note) : "",
+    s.lesson ? "Lesson:\n" + strip(s.lesson) : "",
+    code ? "Commands:\n" + fence + "sh\n" + code + "\n" + fence : "",
+    EXPL[s.id] ? "Detailed explanation:\n" + strip(EXPL[s.id]) : "",
+    "",
+    "My question: " + (question || "Can you explain this step and check I'm doing it right?")
+  ].filter((x, i) => x !== "" || i === 1 || i === 8).join("\n");
+}
+document.addEventListener("click", e => {
+  const ab = e.target.closest("[data-ask]");
+  if (ab) {
+    const box = document.querySelector(`.inask[data-for="${ab.dataset.ask}"]`);
+    box.hidden = !box.hidden;
+    ab.setAttribute("aria-expanded", String(!box.hidden));
+    if (!box.hidden) box.querySelector("textarea").focus({ preventScroll: true });
+    return;
+  }
+  const ob = e.target.closest("[data-open]");
+  if (ob) {
+    const s = allSteps.find(x => x.id === ob.dataset.open);
+    const box = ob.closest(".inask"), msg = box.querySelector(".imsg");
+    const text = stepContext(s, box.querySelector("textarea").value.trim());
+    let copied = false;
+    try { navigator.clipboard.writeText(text).then(() => { copied = true; }).catch(() => {}); } catch {}
+    const url = "https://claude.ai/new?q=" + encodeURIComponent(text);
+    window.open(url.length < 8000 ? url : "https://claude.ai/new", "_blank", "noopener");
+    msg.textContent = url.length < 8000
+      ? "Opened Claude with your question. It's also copied, so if the box is empty, paste with Cmd+V."
+      : "Opened Claude. Your question and the step are copied, so paste with Cmd+V.";
+  }
+});
+
+render();
+}
+</script>
+</body>
+</html>
